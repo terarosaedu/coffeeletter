@@ -3,13 +3,27 @@
   // 카운트, 맥스값만 수정하면 됩니다. 입문/베리에이션/브루잉 교육은 사업 계획대로 200명 목표로 잡았습니다.
   // 커핑 초급 교육은 26년 커핑 초급 대상자 인원입니다.
   // 점장/세컨 교육은 인원 대신 횟수로 적었습니다.
-  const courses = [
-  { name: '신규 입사자 입문 교육', count: 335,  max: 200, unit: '명' },
-  { name: '커피 베리에이션 교육', count: 178,  max: 200, unit: '명' },
-  { name: '브루잉 교육',          count: 119,  max: 200, unit: '명' },
-  { name: '커핑 초급 교육',       count: 116,  max: 160, unit: '명' },
-  { name: '점장/세컨 교육',       count: 9,  max: 11,  unit: '회' },
+ const courses = [
+  { name: '신규 입사자 입문 교육', count: 335, max: 200, unit: '명' },
+  { name: '커피 베리에이션 교육', count: 178, max: 200, unit: '명' },
+  { name: '브루잉 교육',          count: 119, max: 200, unit: '명' },
+  { name: '커핑 초급 교육',       count: 116, max: 160, unit: '명' },
+  { name: '점장/세컨 교육',       count: 9,   max: 11,  unit: '회', people: 75 },
 ];
+
+// 교육 수료 인원 자동 합산
+const totalPeople = courses.reduce((sum, c) =>
+  sum + (c.unit === '명' ? c.count : c.people ?? 0), 0
+);
+
+// 점장/세컨 교육 수료 인원
+const managerPeople = courses.find(c => c.name === '점장/세컨 교육').people;
+
+// 하단 총인원 자동 표시
+document.getElementById('summaryTotal').innerHTML = `
+  2026년 총 ${totalPeople.toLocaleString()}명 진행
+  <small>점장/세컨 교육 수료자 ${managerPeople}인 포함</small>
+`;
 
 const grid = document.getElementById('statGrid');
 grid.innerHTML = '';
